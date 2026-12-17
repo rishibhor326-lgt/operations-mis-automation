@@ -1,46 +1,47 @@
 # Operations Performance & MIS Reporting Automation
 
-<p align="center">
-  <strong>An end-to-end Operations MIS solution for productivity, attendance, task tracking and management reporting.</strong>
-</p>
+An end-to-end Operations MIS solution that consolidates operational data, validates records, analyses employee productivity and team performance, and delivers management-ready reports through Python, SQL, Google Sheets, Excel automation and Streamlit.
 
-<p align="center">
-  <a href="https://share.streamlit.io/deploy?repository=rishibhor326-lgt/operations-mis-automation&branch=main&mainModule=app.py">
-    <img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Deploy to Streamlit">
-  </a>
-  <a href="https://github.com/rishibhor326-lgt/operations-mis-automation">
-    <img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github" alt="GitHub repository">
-  </a>
-  <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
-  <img src="https://img.shields.io/badge/Status-Portfolio%20Project-blue" alt="Portfolio project">
-</p>
+## Live Dashboard
 
-## Project Overview
+[**Open the Operations Performance & MIS Dashboard**](https://operations-mis-automation-nmxsr9f2rcp2jgmtfzjmfz.streamlit.app/)
 
-This project demonstrates how operational data can be consolidated, validated, analysed and converted into management-ready MIS reports. It combines relational database analysis, Python data processing, spreadsheet reporting and an interactive dashboard.
+The interactive dashboard is deployed on Streamlit Community Cloud and uses the sample CSV datasets in this repository. No external MySQL server is required to view the live dashboard.
 
-The dashboard provides a consolidated view of employee productivity, attendance, task completion, turnaround time (TAT), team performance and overdue work.
+## Business Problem
+
+Operations teams need a reliable view of daily work, employee productivity, attendance, turnaround time and overdue tasks. When this information is spread across separate files, managers spend time consolidating reports and may miss delays or performance gaps.
+
+This project demonstrates an end-to-end workflow for turning operational records into structured analysis and management reporting.
+
+## Key Features
+
+- Consolidation of employee, attendance, task, task-history and team-target datasets
+- Data validation and data-quality checks
+- MySQL database design and SQL-based operational analysis
+- Employee-level task productivity and completion analysis
+- Team performance and target achievement monitoring
+- Attendance tracking and attendance-rate calculation
+- Task turnaround time (TAT) analysis using task status history
+- Overdue open-task monitoring
+- Automated Excel MIS report generation with OpenPyXL
+- Google Sheets reporting integration
+- Interactive Streamlit dashboard with Plotly charts and team filters
 
 ## Dashboard
 
-**Live dashboard:** Deploy this repository using the Streamlit button above. Once deployment is complete, add the generated public app URL here.
+The live dashboard presents the following analysis:
 
-## Business Use Cases
+- **Management KPI overview** — employee count, total tasks, completed tasks, completion rate, pending work, in-progress work, attendance rate and average TAT.
+- **Team performance** — task volumes, completed tasks and target achievement by team.
+- **Employee productivity** — assigned tasks, completed tasks and completion rates.
+- **Attendance analysis** — present, absent and leave distribution.
+- **Turnaround time** — average, minimum and maximum completion time.
+- **Overdue task monitoring** — overdue open tasks with priority and employee details.
 
-- Monitor employee and team productivity.
-- Track completed, pending and in-progress tasks.
-- Review attendance patterns and attendance rate.
-- Measure task turnaround time.
-- Compare team output against defined daily targets.
-- Identify overdue open tasks for operational follow-up.
-- Generate structured Excel MIS reports and Google Sheets reporting outputs.
+## Results on the Demonstration Dataset
 
-## Key Dashboard Metrics
-
-The included demonstration dataset currently contains:
-
-| Metric | Dataset value |
+| Metric | Value |
 |---|---:|
 | Employees | 30 |
 | Total tasks | 389 |
@@ -53,21 +54,7 @@ The included demonstration dataset currently contains:
 | Completed tasks used for TAT | 286 |
 | Average TAT | 1 day |
 
-These are calculated from the repository's sample dataset and are not actual company performance figures. The overdue count is calculated dynamically against the date on which the dashboard runs.
-
-## Features
-
-- CSV data ingestion and consolidation.
-- Data quality checks for missing, duplicate and invalid records.
-- MySQL database with structured operational tables.
-- SQL-based KPI and operational analysis.
-- Pandas-based data transformation and reporting.
-- Employee productivity and team performance analysis.
-- Attendance and TAT calculations.
-- Overdue task monitoring.
-- Excel report generation using OpenPyXL.
-- Google Sheets reporting integration.
-- Interactive Streamlit dashboard with Plotly charts and team filters.
+These values are calculated from the sample dataset included in this repository. They are not actual company or employee performance figures. Overdue-task counts are calculated dynamically using the date on which the dashboard runs.
 
 ## Technology Stack
 
@@ -75,73 +62,42 @@ These are calculated from the repository's sample dataset and are not actual com
 |---|---|
 | Programming | Python |
 | Data processing | Pandas, NumPy |
-| Database | MySQL, SQL |
+| Database and querying | MySQL, SQL |
 | Spreadsheet reporting | Google Sheets, OpenPyXL |
-| Dashboard | Streamlit, Plotly |
+| Dashboard and visualization | Streamlit, Plotly |
 | Version control | Git, GitHub |
 
 ## Data Model
 
-The project uses five operational datasets/tables:
+The solution uses five related operational datasets:
 
-- **employees** — employee identifiers, names, teams and employment status.
-- **attendance** — employee attendance dates and attendance status.
-- **tasks** — task assignment, due date, priority and current status.
-- **task_history** — task status transition history and timestamps.
-- **team_targets** — daily team task targets and TAT target hours.
+| Dataset | Description |
+|---|---|
+| `employees` | Employee identifiers, names, teams and employment status |
+| `attendance` | Employee attendance dates and attendance status |
+| `tasks` | Task assignment dates, due dates, priorities and current status |
+| `task_history` | Task status transitions and timestamps used for TAT analysis |
+| `team_targets` | Daily team task targets and TAT target hours |
 
 ## Project Workflow
 
-1. Import operational CSV datasets.
-2. Validate and clean source records.
-3. Load structured data into MySQL.
-4. Analyse operational performance using SQL.
-5. Transform and aggregate data with Python and Pandas.
-6. Generate Excel and Google Sheets reports.
-7. Present KPIs and interactive analysis in Streamlit.
+```text
+Operational CSV Files
+        ↓
+Data Ingestion and Validation
+        ↓
+MySQL Database
+        ↓
+SQL Analysis + Python/Pandas Processing
+        ↓
+Employee, Team, Attendance and TAT KPIs
+        ↓
+Excel and Google Sheets MIS Reports
+        ↓
+Streamlit + Plotly Management Dashboard
+```
 
-## Run Locally
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/rishibhor326-lgt/operations-mis-automation.git
-   cd operations-mis-automation
-   ```
-
-2. Create and activate a virtual environment:
-
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Run the dashboard:
-
-   ```bash
-   streamlit run app.py
-   ```
-
-The dashboard uses the version-controlled demonstration CSV files in `data/raw/`, so the Streamlit dashboard does not require a remote MySQL server. The MySQL database and SQL analysis modules remain part of the wider project workflow.
-
-For database ingestion and MySQL reporting scripts, configure your own local database credentials using `.env.example`. Never commit your real `.env` file or service-account credentials.
-
-## Deploy on Streamlit Community Cloud
-
-1. Open [Streamlit Community Cloud](https://share.streamlit.io/).
-2. Sign in with GitHub and authorize access to this repository.
-3. Select repository `rishibhor326-lgt/operations-mis-automation`.
-4. Select branch `main`.
-5. Set the main file path to `app.py`.
-6. Select **Deploy**.
-
-No MySQL credentials are required for the CSV-powered public dashboard.
+The deployed dashboard reads the version-controlled sample CSV files so it can run on Streamlit Community Cloud without a hosted database. The MySQL schema, connection layer and SQL analysis remain part of the local end-to-end project.
 
 ## Repository Structure
 
@@ -158,17 +114,44 @@ operations-mis-automation/
 │       ├── csv_analysis.py
 │       ├── sql_analysis.py
 │       ├── excel_report.py
-│       └── google_sheets.py
+│       ├── google_sheets.py
+│       └── data_quality.py
 ├── .env.example
 ├── .gitignore
 └── requirements.txt
 ```
 
+## Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/rishibhor326-lgt/operations-mis-automation.git
+cd operations-mis-automation
+```
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies and launch the dashboard:
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The dashboard runs from the sample CSV files in `data/raw/`. To run the MySQL ingestion and SQL reporting workflow, configure a local database using the example settings in `.env.example`. Keep real credentials and service-account files out of version control.
+
 ## Data Disclaimer
 
-The repository contains simulated/sample operational data created for learning and portfolio demonstration. Names, records and calculated metrics should not be interpreted as information about a real organisation or its employees.
+This repository contains simulated/sample operational data created for learning and portfolio demonstration. Names, records and calculated metrics do not represent a real organisation or its employees.
 
 ## Author
 
-**Rishi Bhor**  
+**Rishi Bhor**
+
 [LinkedIn](https://www.linkedin.com/in/rishi-bhor-02a23b289) · [GitHub](https://github.com/rishibhor326-lgt)
