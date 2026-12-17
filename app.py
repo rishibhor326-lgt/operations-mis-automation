@@ -3,7 +3,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-from src.reporting.sql_analysis import (
+from src.reporting.csv_analysis import (
     get_task_summary,
     get_attendance_summary,
     get_tat_summary,
@@ -606,7 +606,7 @@ try:
     )
 
     st.caption(
-        "Data Source: MySQL | Visualization: Streamlit & Plotly | "
+        "Data Source: Repository CSV files | Visualization: Streamlit & Plotly | "
         "Refresh Interval: 5 Minutes"
     )
 
@@ -626,7 +626,7 @@ except Exception as error:
     st.exception(error)
 
     st.info(
-        "Verify MySQL connectivity, .env configuration, "
-        "Python dependencies and SQL analysis functions."
+        "Verify CSV files in data/raw/, Python dependencies, "
+        "and CSV analysis functions."
     )
 
