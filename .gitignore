@@ -1,0 +1,29 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Temporary files
+*.log
+*.tmp
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Local backup datasets
+data/raw_backup_before_workload_fix/
+
+# Keep only the latest sample report
+reports/*.xlsx
+!reports/Operations_MIS_Report_20261214_183007.xlsx
