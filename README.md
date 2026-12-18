@@ -11,13 +11,13 @@ The interactive dashboard is deployed on Streamlit Community Cloud and uses the 
 ## Dashboard Preview
 
 <p align="center">
-  <img src="assets/screenshots/management-kpi-overview.webp" alt="Operations MIS dashboard showing management KPIs, employee count, task status, completion rate, attendance rate and average turnaround time" width="98%">
+  <img src="management-kpi-overview.webp" alt="Operations MIS dashboard showing management KPIs, employee count, task status, completion rate, attendance rate and average turnaround time" width="98%">
 </p>
 
 <p align="center"><strong>Management KPI overview and operational summary</strong></p>
 
 <p align="center">
-  <img src="assets/screenshots/team-performance-analysis.webp" alt="Team performance dashboard showing total versus completed tasks, team target achievement and team performance details" width="98%">
+  <img src="team-performance-analysis.webp" alt="Team performance dashboard showing total versus completed tasks, team target achievement and team performance details" width="98%">
 </p>
 
 <p align="center"><strong>Team task performance and target achievement analysis</strong></p>
