@@ -6,7 +6,21 @@ An end-to-end Operations MIS solution that consolidates operational data, valida
 
 [**Open the Operations Performance & MIS Dashboard**](https://operations-mis-automation-nmxsr9f2rcp2jgmtfzjmfz.streamlit.app/)
 
-The interactive dashboard is deployed on Streamlit Community Cloud and uses the sample CSV datasets in this repository. No external MySQL server is required to view the live dashboard.
+The interactive dashboard is deployed on Streamlit Community Cloud and uses the sample CSV datasets in this repository. No external MySQL server is required to explore the live dashboard.
+
+## Dashboard Preview
+
+<p align="center">
+  <img src="assets/screenshots/management-kpi-overview.webp" alt="Operations MIS dashboard showing management KPIs, employee count, task status, completion rate, attendance rate and average turnaround time" width="98%">
+</p>
+
+<p align="center"><strong>Management KPI overview and operational summary</strong></p>
+
+<p align="center">
+  <img src="assets/screenshots/team-performance-analysis.webp" alt="Team performance dashboard showing total versus completed tasks, team target achievement and team performance details" width="98%">
+</p>
+
+<p align="center"><strong>Team task performance and target achievement analysis</strong></p>
 
 ## Business Problem
 
@@ -17,7 +31,7 @@ This project demonstrates an end-to-end workflow for turning operational records
 ## Key Features
 
 - Consolidation of employee, attendance, task, task-history and team-target datasets
-- Data validation and data-quality checks
+- Data validation and data-quality checks for missing, duplicate and inconsistent records
 - MySQL database design and SQL-based operational analysis
 - Employee-level task productivity and completion analysis
 - Team performance and target achievement monitoring
@@ -28,9 +42,7 @@ This project demonstrates an end-to-end workflow for turning operational records
 - Google Sheets reporting integration
 - Interactive Streamlit dashboard with Plotly charts and team filters
 
-## Dashboard
-
-The live dashboard presents the following analysis:
+## Dashboard Analysis
 
 - **Management KPI overview** — employee count, total tasks, completed tasks, completion rate, pending work, in-progress work, attendance rate and average TAT.
 - **Team performance** — task volumes, completed tasks and target achievement by team.
@@ -104,6 +116,10 @@ The deployed dashboard reads the version-controlled sample CSV files so it can r
 ```text
 operations-mis-automation/
 ├── app.py
+├── assets/
+│   └── screenshots/
+│       ├── management-kpi-overview.webp
+│       └── team-performance-analysis.webp
 ├── data/
 │   └── raw/
 ├── reports/
@@ -111,11 +127,6 @@ operations-mis-automation/
 │   ├── database/
 │   ├── ingestion/
 │   └── reporting/
-│       ├── csv_analysis.py
-│       ├── sql_analysis.py
-│       ├── excel_report.py
-│       ├── google_sheets.py
-│       └── data_quality.py
 ├── .env.example
 ├── .gitignore
 └── requirements.txt
@@ -154,4 +165,4 @@ This repository contains simulated/sample operational data created for learning 
 
 **Rishi Bhor**
 
-[LinkedIn](https://www.linkedin.com/in/rishi-bhor-02a23b289) · [GitHub](https://github.com/rishibhor326-lgt)
+[LinkedIn](https://www.linkedin.com/in/rishibhor-02a23b289) · [GitHub](https://github.com/rishibhor326-lgt)
